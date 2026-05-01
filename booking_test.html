@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital@1&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="navbar.css">
+    <title>Booking page | ZENTrek</title>
+    <link rel="stylesheet" href="booking_test.css"> 
+    
+</head>
+<body>
+    <!--Responsive Navigation Bar-->
+    <nav class="navbar navbar-expand-lg navbar-zentrek">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="Home.html">ZENTrek</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="booking_test.html">Book Now</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guidebios.html">Guides</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="availability.php">Availability</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feedbackf.html">Feedback</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guidesbook.html">News</a>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <header>
+        <h1>Book Your Tour</h1>
+    </header>
+    <main>
+        <form id="booking-form" action="processbooking.php" method="post">
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Your Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Contact Number:</label>
+            <input type="tel" id="phone" name="phone" required>
+
+            <label for="guide">Select Guide:</label>
+            <select id="guide" name="guide">
+                <option value="" disabled selected>Select a guide</option>
+                <option value="Praveen Mendis">Praveen Mendis</option>
+                <option value="Charles Andrew">Charles Andrew</option>
+                <option value="Chinthaka Hatharasingha">Chinthaka Hatharasingha</option>
+                <option value="Amith de Silva">Amith de Silva</option>
+                <option value="Anthony Prageeth">Anthony Prageeth</option>
+                <option value="Janaka Rupasinghe">Janaka Rupasinghe</option>
+                <option value="Mohamed Fazil Mohamed">Mohamed Fazil Mohamed</option>
+                <option value="Dilhan Suraweera">Dilhan Suraweera</option>
+                <option value="Sujith Jayathunga">Sujith Jayathunga</option>
+                <option value="Henry Lional">Henry Lional</option>
+                <option value="Prasanna Lal">Prasanna Lal</option>
+                <option value="Irosh Galagedara">Irosh Galagedara</option>
+                <option value="Ruwan Kalathunga">Ruwan Kalathunga</option>
+                <option value="Dileepa Weerasuriya">Dileepa Weerasuriya</option>
+                <option value="Dhanushka Rathnayaka">Dhanushka Rathnayaka</option>
+            </select>
+
+            <label for="date">Select Date:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="time">Select Time:</label>
+            <input type="time" id="time" name="time" required>
+
+            <label for="duration">Duration (hours):</label>
+            <input type="number" id="duration" name="duration" required>
+
+            <label for="requests">Special Requests:</label>
+            <textarea id="requests" name="requests" rows="4" placeholder="Any special requests or requirements..."></textarea>
+
+            <button type="submit">Book Now</button>
+        </form>
+    </main>
+     <!--footer-->
+
+<section class="footer" id="footerid">
+   
+    <!--devo-->
+
+    <hr class="w-50 mt-5 mx-auto text-dark">
+    <div class="container last-footer" >
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                <h4 id="last-logo">ZENTrek Agency</h4> 
+            </div>
+            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                <h4><span id="Name">ZENTrek Agency</span> © Privacy Policy</h4>
+            </div>
+            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                <h4>Developed by <span id="Name">Group7.</span></h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <script>
+        // Remove the form submission prevention
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            // e.preventDefault(); // Comment out or remove this line
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const guide = document.getElementById('guide').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const duration = document.getElementById('duration').value;
+            const requests = document.getElementById('requests').value;
+
+            // Log the form data for debugging
+            console.log(`Name: ${name}, Email: ${email}, Phone: ${phone}, Guide: ${guide}, Date: ${date}, Time: ${time}, Duration: ${duration} hours, Requests: ${requests}`);
+
+            // The form will submit automatically to processbooking.php
+            // Optionally, you can show a confirmation message before the form submits
+            alert('Booking Successful!'); // This can be placed before the form submits
+        });
+    </script>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</html>

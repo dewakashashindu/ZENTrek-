@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital@1&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <title>NEWS | ZENTrek</title>
+    <style>
+        body {
+            font-family: 'Fira Sans', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            
+            
+        }
+        nav {
+    background-color: #464544f1;
+    padding: 20px 0;
+  }
+  
+  nav ul {
+    list-style-type: none;
+    text-align: center;
+  }
+  
+  nav ul li {
+    display: inline;
+    margin-right: 30px;
+  }
+  
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+  }
+  
+  nav ul li a:hover {
+    color:#000000;
+  }
+
+        .news-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .news-box {
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            display: flex;
+            width: 68%;
+            padding: 20px;
+            
+            justify-content: center;
+            transition: transform 0.9s ease;
+            margin-left: 180px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-box:hover{
+
+        transform: translateY(-30px);
+
+        }
+
+        .news-box img {
+            max-width: 250px;
+            max-height: 250px;
+            margin-right: 15px;
+            border-radius: 8px;
+        }
+
+        .news-content {
+            flex: 2;
+            padding: 10px;
+        }
+
+        .news-content h4 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .news-content p {
+            margin: 0;
+            color: #555;
+            line-height: 1.5rem;
+        }
+
+    </style>
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-zentrek">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="Home.html">ZENTrek</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="booking_test.html">Book Now</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guidebios.html">Guides</a></li>
+                    <li class="nav-item"><a class="nav-link" href="availability.php">Availability</a></li>
+                    <li class="nav-item"><a class="nav-link" href="feedbackf.html">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guidesbook.html">News</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn-login">Login</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="news-container">
+        <div class="news-box">
+            <img src="sanres.jpg" alt="resort">
+            <div class="news-content">
+                <h4>Santani Wellness Resort (Kandy)</h4>
+                <p>Santani Wellness Resort (Kandy): Nestled in the hills, Santani provides holistic wellness experiences focused on Ayurvedic treatments, yoga, and meditation. It offers tailor-made programs for detox, stress relief, and lifestyle improvement, making it an ideal destination to disconnect from the world​
+                </p>
+            </div>
+        </div>
+
+        <div class="news-box">
+            <img src="barber.avif" alt="News Image 2">
+            <div class="news-content">
+                <h4>Barberyn Beach Ayurveda Resort (Weligama)</h4>
+                <p>Barberyn Beach Ayurveda Resort (Weligama): Known for its authentic Ayurvedic therapies, Barberyn Beach provides a relaxing coastal retreat. Guests can enjoy healthy, Ayurvedic cuisine while receiving personalized treatments to balance both body and mind</p>
+            </div>
+        </div>
+
+        <div class="news-box">
+            <img src="arunya.jpg" alt="News Image 3">
+            <div class="news-content">
+                <h4>Aarunya Nature Resort (Matale)</h4>
+                <p>Aarunya Nature Resort (Matale): This eco-friendly resort offers yoga retreats, Ayurvedic spa treatments, and meditation sessions, all set against the backdrop of Sri Lanka's stunning natural landscapes. It's perfect for those looking to unwind and embrace sustainable living.​</p>
+            </div>
+        </div>
+
+        <div class="news-box">
+            <img src="yoga.webp" alt="News Image 4">
+            <div class="news-content">
+                <h4>Sen Wellness Sanctuary (Tangalle)</h4>
+                <p>Sen Wellness Sanctuary (Tangalle): Featuring a design inspired by nature, this sanctuary offers a combination of yoga, meditation, and Ayurvedic treatments. With an emphasis on detox and relaxation, it's a tranquil spot for a longer wellness retreat.​</p>
+            </div>
+        </div>
+    </div>
+     <!--footer-->
+
+<section class="footer" id="footerid">
+   
+    <!--devo-->
+
+    <hr class="w-50 mt-5 mx-auto text-dark">
+    <div class="container last-footer" >
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                <h4 id="last-logo">ZENTrek Agency</h4> 
+            </div>
+            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                <h4><span id="Name">ZENTrek Agency</span> © Privacy Policy</h4>
+            </div>
+            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                <h4>Developed by <span id="Name">Group7.</span></h3>
+            </div>
+        </div>
+    </div>
+</section>
+    
+   
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</html>
