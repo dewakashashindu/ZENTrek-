@@ -9,46 +9,115 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital@1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital@1&family=Fira+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <title>NEWS | ZENTrek</title>
+
     <style>
-        body {
-            font-family: 'Fira Sans', sans-serif;
-            background-color: #908080;
+        /* ── HARD RESET ── */
+        *, *::before, *::after {
             margin: 0;
-            
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            font-family: 'Fira Sans', sans-serif;
             background-color: #fff;
         }
-        nav {
-    background-color: #464544f1;
-    padding: 20px 0;
-  }
-  
-  nav ul {
-    list-style-type: none;
-    text-align: center;
-  }
-  
-  nav ul li {
-    display: inline;
-    margin-right: 30px;
-  }
-  
-  nav ul li a {
-    color: white;
-    text-decoration: none;
-    font-size: 16px;
-  }
-  
-  nav ul li a:hover {
-    color:#000000;
-  }
+
+        /* ── NAVBAR ── */
+        .navbar-zentrek {
+            background-color: #1a1a1a;
+            padding: 12px 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+        }
+
+        .navbar-zentrek .navbar-brand {
+            color: #ff5c1a;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-style: normal;
+        }
+
+        .navbar-zentrek .nav-link {
+            color: #ccc !important;
+            font-size: 0.95rem;
+            padding: 6px 14px !important;
+            transition: color 0.2s;
+        }
+
+        .navbar-zentrek .nav-link:hover,
+        .navbar-zentrek .nav-link.active {
+            color: #ff5c1a !important;
+        }
+
+        .navbar-zentrek .navbar-toggler {
+            border-color: #555;
+        }
+
+        .navbar-zentrek .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.7)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            margin-left: 16px;
+            align-items: center;
+        }
+
+        .btn-login {
+            color: #fff;
+            text-decoration: none;
+            border: 1px solid #555;
+            border-radius: 6px;
+            padding: 6px 18px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-login:hover {
+            border-color: #ff5c1a;
+            color: #ff5c1a;
+        }
+
+        .btn-signup {
+            color: #fff;
+            text-decoration: none;
+            background-color: #ff5c1a;
+            border-radius: 6px;
+            padding: 6px 18px;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn-signup:hover {
+            background-color: #e04a0d;
+            color: #fff;
+        }
+
+        /* ── PAGE CONTENT ── */
+        .page-content {
+            padding-top: 70px;
+        }
+
+        /* ── NEWS ── */
         .news-container {
             display: flex;
             flex-wrap: wrap;
             gap: 40px;
             justify-content: space-between;
+            padding: 30px 0;
         }
 
         .news-box {
@@ -58,16 +127,15 @@
             display: flex;
             width: 68%;
             padding: 20px;
-            
             justify-content: center;
             transition: transform 0.9s ease;
             margin-left: 180px;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
+
         .news-box:hover {
-        transform: translateY(-30px);
-}
-        
+            transform: translateY(-30px);
+        }
 
         .news-box img {
             max-width: 250px;
@@ -83,24 +151,69 @@
 
         .news-content h4 {
             margin: 0 0 10px;
-            font-size: 18px;
+            font-size: 20px;
         }
 
         .news-content p {
             margin: 0;
             color: #555;
-        }
-        .news-content h4{
-            font-size: 20pxpx;
-        }
-        .news-content p{
             font-size: 18px;
             line-height: 1.5rem;
         }
+
+        /* ── FOOTER ── */
+        .footer {
+            margin-top: 40px;
+            padding-bottom: 20px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .news-container {
+                flex-direction: column;
+                gap: 20px;
+                padding: 0 10px;
+            }
+
+            .news-box {
+                width: 100%;
+                margin-left: 0;
+                padding: 15px;
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+
+            .news-box img {
+                max-width: 100%;
+                max-height: 280px;
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .news-content {
+                padding: 0;
+            }
+
+            .news-content h4 {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+
+            .news-content p {
+                font-size: 14px;
+                line-height: 1.4rem;
+            }
+
+            .auth-buttons {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
     </style>
-    <link rel="stylesheet" href="navbar.css">
 </head>
 <body>
+
+    <!-- ── Navbar ── -->
     <nav class="navbar navbar-expand-lg navbar-zentrek">
         <div class="container-fluid">
             <a class="navbar-brand" href="Home.html">ZENTrek</a>
@@ -113,9 +226,8 @@
                     <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="booking_test.html">Book Now</a></li>
                     <li class="nav-item"><a class="nav-link" href="guidebios.html">Guides</a></li>
-                    <li class="nav-item"><a class="nav-link" href="availability.php">Availability</a></li>
-                    <li class="nav-item"><a class="nav-link" href="feedbackf.html">Feedback</a></li>
-                    <li class="nav-item"><a class="nav-link" href="guidesbook.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Home.html#Feedback">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="Home.html#news-Id">News</a></li>
                 </ul>
                 <div class="auth-buttons">
                     <a href="login.html" class="btn-login">Login</a>
@@ -125,68 +237,63 @@
         </div>
     </nav>
 
-    <div class="news-container">
-        <div class="news-box">
-            <img src="P4.PNG" alt="News Image 1">
-            <div class=" news-content">
-                <h4>NUWARA PERAHARA</h4>
-                <p>Sri Lanka's vibrant traditions and rich heritage were showcased at the International Bhagavad Gita Festival 2024, organized with Indian support. The event included Rangoli, art competitions, cultural performances, and intellectual discourses, attracting participants from both countries.
-                </p>
+    <!-- ── Content ── -->
+    <div class="page-content">
+
+        <div class="news-container">
+            <div class="news-box">
+                <img src="P4.PNG" alt="News Image 1">
+                <div class="news-content">
+                    <h4>NUWARA PERAHARA</h4>
+                    <p>Sri Lanka's vibrant traditions and rich heritage were showcased at the International Bhagavad Gita Festival 2024, organized with Indian support. The event included Rangoli, art competitions, cultural performances, and intellectual discourses, attracting participants from both countries.</p>
+                </div>
+            </div>
+
+            <div class="news-box">
+                <img src="nallur.jpg" alt="nallur">
+                <div class="news-content">
+                    <h4>NALLUR FESTIVAL</h4>
+                    <p>In Sri Lanka, the iconic Nallur Kandasamy temple in Jaffna has been drawing thousands of devotees for its annual chariot festival. The main festival 'ther thiruvizha' was celebrated with thousands of devotees pulling the intricately decorated chariot with the idol of Lord Murugan while chanting hymns. The Nallur Festival spans 25 days and features traditional music, dance, and art forms passed down through generations, serving as a unifying force for Tamil communities worldwide.</p>
+                </div>
+            </div>
+
+            <div class="news-box">
+                <img src="vesak.jpg" alt="vesak">
+                <div class="news-content">
+                    <h4>VESAK FESTIVAL</h4>
+                    <p>Vesak is a public holiday in Sri Lanka, celebrated for its significance in the birth, enlightenment, and mahaparinirvana of Gautama Buddha. It involves religious and cultural activities, including rituals and meditation in Buddhist temples. Communities create elaborate lanterns and decorations, while free food stalls emphasize generosity and compassion. Vesak is a time for reflection, acts of kindness, and spreading peace.</p>
+                </div>
+            </div>
+
+            <div class="news-box">
+                <img src="concerto.jpg" alt="Galle Concerto">
+                <div class="news-content">
+                    <h4>GALLE CONCERTO 2024</h4>
+                    <p>This prestigious event, held in the historic city of Galle, celebrates various artistic forms, from literature to music. The festival aims to elevate Sri Lanka on the global stage by hosting internationally acclaimed artists, while local culinary and artistic talents are also highlighted in events like the Southern Book Fair and the Matara Festival for the Arts.</p>
+                </div>
             </div>
         </div>
 
-        <div class="news-box">
-            <img src="nallur.jpg" alt="nallur">
-            <div class="news-content">
-                <h4>NALLUR FESTIVAL</h4>
-                <p>In Sri Lanka, the iconic Nallur Kandasamy temple in Jaffna has been drawing thousands of devotees for its annual chariot festival. The main festival ‘ther thiruvizha’ was celebrated yesterday with thousands of devotees pulling the intricately decorated chariot with the idol of Lord Murugan while chanting hymns.
-
-                    Devotees from across the world gathered at the temple to see the temple’s primary deity Murugan paraded through the streets of Jaffna. The Nallur Kandaswamy Temple is a revered Hindu temple dedicated to Lord Murugan, the god of war and victory. The annual Nallur Festival which spans 25 days features traditional music, dance, and art forms passed down through generations. The festival serves as a unifying force, bringing together Tamil communities from various backgrounds.
-                    
-                     </p>
+        <!-- ── Footer ── -->
+        <section class="footer" id="footerid">
+            <hr class="w-50 mt-5 mx-auto text-dark">
+            <div class="container last-footer">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                        <h4 id="last-logo">ZENTrek Agency</h4>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                        <h4><span id="Name">ZENTrek Agency</span> © Privacy Policy</h4>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                        <h4>Developed by <span id="Name">Group7.</span></h4>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="news-box">
-            <img src="vesak.jpg" alt="vesak 3">
-            <div class="news-content">
-                <h4>VESAK FESTIVAL</h4>
-                <p>Vesak is a public holiday in Sri Lanka, celebrated for its significance in the birth, enlightenment, and mahaparinirvana of Gautama Buddha. It involves religious and cultural activities, including rituals and meditation in Buddhist temples. Communities create elaborate lanterns and decorations, while free food stalls emphasize generosity and compassion. Vesak is a time for reflection, acts of kindness, and spreading peace, and serves as a reminder of the Buddha's teachings.</p>
-            </div>
-        </div>
+    </div><!-- end .page-content -->
 
-        <div class="news-box">
-            <img src="concerto.jpg" alt="News Image 4">
-            <div class="news-content">
-                <h4>GALLE CONCERTO 2024</h4>
-                <p>Galle Concerto 2024: This prestigious event, held in the historic city of Galle, will celebrate various artistic forms, from literature to music. The festival aims to elevate Sri Lanka on the global stage by hosting internationally acclaimed artists, while local culinary and artistic talents will also be highlighted in events like the Southern Book Fair and the Matara Festival for the Arts.</p>
-            </div>
-        </div>
-    </div>
-
-
-     <!--footer-->
-
-<section class="footer" id="footerid">
-   
-    <!--devo-->
-
-    <hr class="w-50 mt-5 mx-auto text-dark">
-    <div class="container last-footer" >
-        <div class="row">
-            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
-                <h4 id="last-logo">ZENTrek Agency</h4> 
-            </div>
-            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
-                <h4><span id="Name">ZENTrek Agency</span> © Privacy Policy</h4>
-            </div>
-            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
-                <h4>Developed by <span id="Name">Group7.</span></h3>
-            </div>
-        </div>
-    </div>
-</section>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </html>

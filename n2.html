@@ -9,47 +9,114 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital@1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital@1&family=Fira+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <title>NEWS | ZENTrek</title>
     <style>
-        body {
-            font-family: 'Fira Sans', sans-serif;
-            background-color:#ffffff;
+        /* ── HARD RESET — kills every source of top whitespace ── */
+        *, *::before, *::after {
             margin: 0;
-            
-           
+            padding: 0;
+            box-sizing: border-box;
         }
-        nav {
-    background-color: #464544f1;
-    padding: 20px 0;
-  }
-  
-  nav ul {
-    list-style-type: none;
-    text-align: center;
-  }
-  
-  nav ul li {
-    display: inline;
-    margin-right: 30px;
-  }
-  
-  nav ul li a {
-    color: white;
-    text-decoration: none;
-    font-size: 16px;
-  }
-  
-  nav ul li a:hover {
-    color:#000000;
-  }
 
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            font-family: 'Fira Sans', sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar-zentrek {
+            background-color: #1a1a1a;
+            padding: 12px 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+        }
+
+        .navbar-zentrek .navbar-brand {
+            color: #ff5c1a;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-style: normal;
+        }
+
+        .navbar-zentrek .nav-link {
+            color: #ccc !important;
+            font-size: 0.95rem;
+            padding: 6px 14px !important;
+            transition: color 0.2s;
+        }
+
+        .navbar-zentrek .nav-link:hover,
+        .navbar-zentrek .nav-link.active {
+            color: #ff5c1a !important;
+        }
+
+        .navbar-zentrek .navbar-toggler {
+            border-color: #555;
+        }
+
+        .navbar-zentrek .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.7)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            margin-left: 16px;
+            align-items: center;
+        }
+
+        .btn-login {
+            color: #fff;
+            text-decoration: none;
+            border: 1px solid #555;
+            border-radius: 6px;
+            padding: 6px 18px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-login:hover {
+            border-color: #ff5c1a;
+            color: #ff5c1a;
+        }
+
+        .btn-signup {
+            color: #fff;
+            text-decoration: none;
+            background-color: #ff5c1a;
+            border-radius: 6px;
+            padding: 6px 18px;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn-signup:hover {
+            background-color: #e04a0d;
+            color: #fff;
+        }
+
+        /* ── PAGE CONTENT — pushed below fixed navbar ── */
+        .page-content {
+            padding-top: 70px;
+        }
+
+        /* ── NEWS ── */
         .news-container {
             display: flex;
             flex-wrap: wrap;
             gap: 40px;
             justify-content: space-between;
+            padding: 30px 0;
         }
 
         .news-box {
@@ -59,17 +126,14 @@
             display: flex;
             width: 68%;
             padding: 20px;
-            
             justify-content: center;
             transition: transform 0.9s ease;
             margin-left: 180px;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-        .news-box:hover{
-
+        .news-box:hover {
             transform: translateY(-30px);
-
         }
 
         .news-box img {
@@ -94,16 +158,75 @@
             color: #555;
             line-height: 1.5rem;
         }
-        .forest h4{
+
+        .forest h4 {
             font-size: 20px;
         }
-        .forest p{
+
+        .forest p {
             line-height: 1.5rem;
-    }
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            margin-top: 40px;
+            padding-bottom: 20px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .page-content {
+                padding-top: 70px;
+            }
+
+            .news-container {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px 10px;
+            }
+
+            .news-box {
+                width: 100%;
+                margin-left: 0;
+                padding: 15px;
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+
+            .news-box img {
+                max-width: 100%;
+                max-height: 280px;
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .news-content,
+            .forest {
+                padding: 0;
+            }
+
+            .news-content h4,
+            .forest h4 {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+
+            .news-content p,
+            .forest p {
+                font-size: 14px;
+                line-height: 1.4rem;
+            }
+
+            .auth-buttons {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
     </style>
-    <link rel="stylesheet" href="navbar.css">
 </head>
 <body>
+
+    <!-- ── Navbar ── -->
     <nav class="navbar navbar-expand-lg navbar-zentrek">
         <div class="container-fluid">
             <a class="navbar-brand" href="Home.html">ZENTrek</a>
@@ -116,9 +239,8 @@
                     <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="booking_test.html">Book Now</a></li>
                     <li class="nav-item"><a class="nav-link" href="guidebios.html">Guides</a></li>
-                    <li class="nav-item"><a class="nav-link" href="availability.php">Availability</a></li>
-                    <li class="nav-item"><a class="nav-link" href="feedbackf.html">Feedback</a></li>
-                    <li class="nav-item"><a class="nav-link" href="guidesbook.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Home.html#Feedback">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="Home.html#news-Id">News</a></li>
                 </ul>
                 <div class="auth-buttons">
                     <a href="login.html" class="btn-login">Login</a>
@@ -128,69 +250,63 @@
         </div>
     </nav>
 
-    <div class="news-container">
-        <div class="news-box">
-            <img src="sinharaja.jpg" alt="News Image 1">
-            <div class="forest">
-                <h4>SINHARAJA RAIN FOREST</h4>
-                <p>The Sinharaja Rainforest, a UNESCO World Heritage Site, is facing threats from illegal logging, deforestation, and development projects like road construction and mini-hydropower plants. These activities are impacting the forest's biodiversity and ecosystems. Despite legal protections, enforcement issues persist, and conservationists are calling for stronger measures to safeguard the forest​.
-                    Groundviews
-                    )​(
-                    Groundviews
-                    
-                </p>
+    <!-- ── Content wrapper pushed below fixed nav ── -->
+    <div class="page-content">
+
+        <div class="news-container">
+            <div class="news-box">
+                <img src="sinharaja.jpg" alt="News Image 1">
+                <div class="forest">
+                    <h4>SINHARAJA RAIN FOREST</h4>
+                    <p>The Sinharaja Rainforest, a UNESCO World Heritage Site, is facing threats from illegal logging, deforestation, and development projects like road construction and mini-hydropower plants. These activities are impacting the forest's biodiversity and ecosystems. Despite legal protections, enforcement issues persist, and conservationists are calling for stronger measures to safeguard the forest.</p>
+                </div>
+            </div>
+
+            <div class="news-box">
+                <img src="sigiriya.jpg" alt="News Image 2">
+                <div class="news-content">
+                    <h4>SIGIRIYA</h4>
+                    <p>Recent news about Sigiriya includes its development as Sri Lanka's first sustainable tourism destination, focusing on eco-friendly practices to protect the site and its surroundings. Additionally, a new water plant funded by India has been installed to provide clean drinking water to visitors. However, there was a safety incident in August 2024 when 22 tourists were hospitalized after a wasp attack at the site.</p>
+                </div>
+            </div>
+
+            <div class="news-box">
+                <img src="ella.jpg" alt="News Image 3">
+                <div class="news-content">
+                    <h4>ELLA</h4>
+                    <p>The small hill town of Ella continues to grow in popularity, with its picturesque landscapes, hiking trails like Ella Rock and Little Adam's Peak, and the famous Nine Arches Bridge being top draws. New eco-lodges and wellness retreats are being developed to cater to growing demand.</p>
+                </div>
+            </div>
+
+            <div class="news-box">
+                <img src="yaala.jpg" alt="News Image 4">
+                <div class="news-content">
+                    <h4>YAALA NATIONAL PARK</h4>
+                    <p>Yala and Wilpattu National Parks: Wildlife conservation efforts are making these destinations more attractive for safari-goers. There have been recent improvements in eco-tourism infrastructure, including sustainable lodges and wildlife viewing platforms.</p>
+                </div>
             </div>
         </div>
 
-        <div class="news-box">
-            <img src="sigiriya.jpg" alt="News Image 2">
-            <div class="news-content">
-                <h4>SIGIRIYA</h4>
-                <p>Recent news about Sigiriya includes its development as Sri Lanka's first sustainable tourism destination, focusing on eco-friendly practices to protect the site and its surroundings​(
-                    Ceylon Independent
-                    ). Additionally, a new water plant funded by India has been installed to provide clean drinking water to visitors​(
-                    Newswire
-                    ). However, there was a safety incident in August 2024 when 22 tourists were hospitalized after a wasp attack at the site.</p>
+        <!-- ── Footer ── -->
+        <section class="footer" id="footerid">
+            <hr class="w-50 mt-5 mx-auto text-dark">
+            <div class="container last-footer">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                        <h4 id="last-logo">ZENTrek Agency</h4>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                        <h4><span id="Name">ZENTrek Agency</span> © Privacy Policy</h4>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
+                        <h4>Developed by <span id="Name">Group7.</span></h4>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="news-box">
-            <img src="ella.jpg" alt="News Image 3">
-            <div class="news-content">
-                <h4>ELLA</h4>
-                <p> The small hill town of Ella continues to grow in popularity, with its picturesque landscapes, hiking trails like Ella Rock and Little Adam’s Peak, and the famous Nine Arches Bridge being top draws. New eco-lodges and wellness retreats are being developed to cater to growing demand.</p>
-            </div>
-        </div>
+    </div><!-- end .page-content -->
 
-        <div class="news-box">
-            <img src="yaala.jpg" alt="News Image 4">
-            <div class="news-content">
-                <h4>YAALA NATIONAL PARK</h4>
-                <p>Yala and Wilpattu National Parks: Wildlife conservation efforts are making these destinations more attractive for safari-goers. There have been recent improvements in eco-tourism infrastructure, including sustainable lodges and wildlife viewing platforms​.</p>
-            </div>
-        </div>
-    </div>
- <!--footer-->
-
- <section class="footer" id="footerid">
-   
-    <!--devo-->
-
-    <hr class="w-50 mt-5 mx-auto text-dark">
-    <div class="container last-footer" >
-        <div class="row">
-            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
-                <h4 id="last-logo">ZENTrek Agency</h4> 
-            </div>
-            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
-                <h4><span id="Name">ZENTrek Agency</span> © Privacy Policy</h4>
-            </div>
-            <div class="col-lg-4 col-md-4 col-12 mx-auto Copyright">
-                <h4>Developed by <span id="Name">Group7.</span></h3>
-            </div>
-        </div>
-    </div>
-</section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </html>
